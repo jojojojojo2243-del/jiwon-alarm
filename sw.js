@@ -1,5 +1,5 @@
 // 앱 껍데기만 저장해 두고, 공고 데이터는 항상 새로 받아온다
-const CACHE = "joa-alarm-v1";
+const CACHE = "joa-alarm-v3";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {

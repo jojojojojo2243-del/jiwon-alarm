@@ -33,10 +33,14 @@
           margin-bottom:10px; }
   .card.solar { border-left:5px solid #f59e0b; }
   .card.star { border-left:5px solid #eab308; }
+  .card.debt { border-left:5px solid #2563eb; }
+  .card.shop { border-left:5px solid #7c3aed; }
   .top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
   .tag { font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; background:#ecfdf3; color:var(--gd);
          display:inline-block; margin-bottom:4px; }
   .tag.solar { background:#fff7e6; color:#b45309; } .tag.star { background:#fefce8; color:#a16207; }
+  .tag.debt { background:#eff6ff; color:#1d4ed8; }
+  .tag.shop { background:#f5f3ff; color:#6d28d9; }
   .title { font-weight:700; font-size:16px; }
   .info { color:var(--sub); font-size:14px; margin-top:3px; }
   .new { color:#dc2626; font-size:12px; font-weight:700; margin-left:4px; }
@@ -114,10 +118,10 @@ let data = { items: [] };
 let tab = "all", query = "";
 
 const TABS = [
-  ["all", "전체"], ["solar", "☀️ 영농형 태양광"], ["star", "⭐ 100% 지원"],
+  ["all", "전체"], ["debt", "💰 자금·회생"], ["solar", "☀️ 영농형 태양광"], ["star", "⭐ 100% 지원"], ["shop", "🏪 소상공인"],
   ["pin", "★ 관심"], ["normal", "일반"]
 ];
-const KIND_LABEL = { solar: "☀️ 영농형 태양광", star: "⭐ 100% 지원 가능성", normal: "지원사업" };
+const KIND_LABEL = { debt: "💰 정책자금·상환유예·경영회생", shop: "🏪 소상공인 지원·판로", solar: "☀️ 영농형 태양광", star: "⭐ 100% 지원 가능성", normal: "지원사업" };
 
 function api(path, opt = {}) {
   return fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}${path}`, {
@@ -172,7 +176,7 @@ function render() {
   if (data.problems && data.problems.length) showMsg(data.problems.join("\n"));
 
   const counts = { all: data.items.length, pin: data.items.filter(i => pins.has(i.id)).length };
-  ["solar", "star", "normal"].forEach(k => counts[k] = data.items.filter(i => i.kind === k).length);
+  ["debt", "solar", "star", "shop", "normal"].forEach(k => counts[k] = data.items.filter(i => i.kind === k).length);
   $("#tabs").innerHTML = TABS.map(([k, n]) =>
     `<button data-k="${k}" class="${k === tab ? "on" : ""}">${n} ${counts[k]}</button>`).join("");
   $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.k; render(); });
@@ -184,6 +188,7 @@ function render() {
 
   if (!list.length) {
     $("#list").innerHTML = `<div class="empty">${tab === "solar" ? "아직 영농형 태양광 공고가 없어요.<br>법 시행(12월 17일) 뒤에 나올 예정이에요." :
+      tab === "debt" ? "아직 새 상환유예·경영회생 공고가 없어요.<br>나오면 맨 위에 💰로 알려 드려요." :
       tab === "pin" ? "★을 눌러 관심 공고를 모아 보세요." : "해당하는 공고가 없어요."}</div>`;
     return;
   }
